@@ -1,8 +1,6 @@
 package tokensplit.test
 
 import std.collection.*
-import std.sync.*
-import std.time.*
 import std.unittest.*
 import std.unittest.testmacro.*
 import tokensplit.*

@@ -18,6 +18,19 @@ func testReverseMaxMatch_Get_With_mixtureText() {
 }
 
 @Test
+func testReverseMaxMatch_Get_enabledStopToken() {
+    let reverseMaxMatch = ReverseMaxMatch(dictZhPath)
+    reverseMaxMatch.loadDict()
+    let expectedResult = "t/okensplit4cj/一款/字典/Bigram/模型/cangjie/语言/编写/分词器/支持/6/种/分词/算法/支持/stopToken/过滤/自定义/word/过滤/功能"
+    reverseMaxMatch.setEnabledFilterStopToken(true)
+    reverseMaxMatch.setstopTokens(StopTokens())
+    reverseMaxMatch.stopTokens.load(stopTokensDictPath)
+    let result = reverseMaxMatch.get(mixtureText)
+    let reality = String.join(Array<String>(result), delimiter: "/")
+    @Expect((reality == expectedResult), true)
+}
+
+@Test
 func testReverseMaxMatch_Get() {
     let reverseMaxMatch = ReverseMaxMatch(dictZhPath)
     reverseMaxMatch.loadDict()

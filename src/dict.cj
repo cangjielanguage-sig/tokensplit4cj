@@ -60,7 +60,6 @@ class Dict {
         } else if (!File.exists(dictPath)) {
             throw Exception("The Dict doesn't exist!")
         }
-        var i = 0
         try (file = File.openRead(dictPath), sr = StringReader(file)) {
             while (true) {
                 let a = sr.readln()
@@ -83,7 +82,6 @@ class Dict {
                         records[token] = DictRecord(tf, "", pos)
                     }
                 }
-                i++
             }
             sr.close()
             file.close()
