@@ -27,9 +27,7 @@ class TrieTreeMatch {
     // loadDict() loads dict that implements the Tokenizer interface
     func loadDict() {
         setTrieTree(TrieTree(dictPath))
-        println("before load")
         trieTree.load()
-        println("after load")
     }
 
     // get() returns segmentation that implements the Tokenizer interface

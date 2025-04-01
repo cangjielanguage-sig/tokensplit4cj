@@ -99,7 +99,6 @@ class TrieTree {
 
     // load() that loads Dict
     func load() {
-        println(dictPath)
         if (isLoaded) {
             throw Exception("The Dict has already been loaded!")
         } else if (!File.exists(dictPath)) {
