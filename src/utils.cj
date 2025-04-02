@@ -7,18 +7,13 @@ import std.os.*
 import std.fs.*
 
 class CjpmLock <: Serializable<CjpmLock> {
-    let version: Int64
-    let requires: HashMap<String, Require>
-
-    public init(newVersion: Int64, newRequires: HashMap<String, Require>) {
-        version = 0
-        requires = newRequires
-    }
-
+    public CjpmLock(
+        public var version: Int64,
+        public var requires: HashMap<String, Require>
+    ) {}
     public func serialize(): DataModel {
         return DataModelStruct().add(field("version", version)).add(field("requires", requires))
     }
-
     public static func deserialize(dm: DataModel): CjpmLock {
         let dms = match (dm) {
             case d: DataModelStruct => d
@@ -32,18 +27,13 @@ class CjpmLock <: Serializable<CjpmLock> {
 }
 
 class Require <: Serializable<Require> {
-    let git: String
-    let commitId: String
-
-    public init(newGit: String, newCommitId: String) {
-        git = newGit
-        commitId = newCommitId
-    }
-
+    public Require(
+        public var commitId: String,
+        public var git: String
+    ) {}
     public func serialize(): DataModel {
         return DataModelStruct().add(field<String>("commitId", commitId)).add(field<String>("git", git))
     }
-
     public static func deserialize(dm: DataModel): Require {
         let dms = match (dm) {
             case d: DataModelStruct => d
@@ -57,9 +47,8 @@ class Require <: Serializable<Require> {
 }
 
 func getCjpmPath(module: String): Path {
-    let tomlFile = DataModel.fromTomlFile("cjpm.lock")
-    let cjpmLock = CjpmLock.deserialize(tomlFile)
-    let commitId = cjpmLock.requires["tokensplit"].commitId
+    let cjpmLock = DataModel.fromTomlFile("cjpm.lock") |> CjpmLock.deserialize
+    let commitId = cjpmLock.requires[module].commitId
     return homeDir()
         .info
         .path
