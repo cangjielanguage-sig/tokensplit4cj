@@ -3,20 +3,12 @@ package tokensplit
 import std.collection.*
 
 // MaxMatch records dict and dictPath
-class MaxMatch {
+public class MaxMatch {
     var dict: Dict
     let dictPath: String
     let wordFilter: WordFilter
     var enabledFilterStopToken: Bool
     var stopTokens: StopTokens
-
-    public init() {
-        dict = Dict()
-        dictPath = ""
-        wordFilter = NumAndLetterWordFilter()
-        enabledFilterStopToken = false
-        stopTokens = StopTokens()
-    }
 
     public init(newDictPath: String) {
         dict = Dict()
@@ -30,22 +22,26 @@ class MaxMatch {
         dict = newDict
     }
 
-    func setEnabledFilterStopToken(newEnabledFilterStopToken: Bool) {
+    public func setEnabledFilterStopToken(newEnabledFilterStopToken: Bool) {
         enabledFilterStopToken = newEnabledFilterStopToken
     }
 
-    func setstopTokens(newStopTokens: StopTokens) {
+    public func getStopTokens(): StopTokens {
+        return stopTokens
+    }
+
+    public func setStopTokens(newStopTokens: StopTokens) {
         stopTokens = newStopTokens
     }
 
     // loadDict() loads dict that implements the Tokenizer interface
-    func loadDict() {
+    public func loadDict() {
         setDict(Dict(dictPath))
         dict.load()
     }
 
     // get() returns segmentation that implements the Tokenizer interface
-    func get(text: String): ArrayList<String> {
+    public func get(text: String): ArrayList<String> {
         checkDictIsLoaded(dict)
         let result = ArrayList<String>()
         var startLen = dict.maxLen
@@ -93,7 +89,7 @@ class MaxMatch {
     }
 
     // getFrequency() returns token frequency that implements the Tokenizer interface
-    func getFrequency(text: String): HashMap<String, Int64> {
+    public func getFrequency(text: String): HashMap<String, Int64> {
         return getFrequency(get(text))
     }
 }

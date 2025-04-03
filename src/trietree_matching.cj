@@ -6,14 +6,9 @@ import std.fs.*
 import std.io.*
 
 // TrieTree represents a Trie data structure for storing and retrieving words from a dictionary
-class TrieTreeMatch {
+public class TrieTreeMatch {
     var trieTree: TrieTree
     let dictPath: String
-
-    public init() {
-        trieTree = TrieTree()
-        dictPath = ""
-    }
 
     public init(newDictPath: String) {
         trieTree = TrieTree()
@@ -25,13 +20,13 @@ class TrieTreeMatch {
     }
 
     // loadDict() loads dict that implements the Tokenizer interface
-    func loadDict() {
+    public func loadDict() {
         setTrieTree(TrieTree(dictPath))
         trieTree.load()
     }
 
     // get() returns segmentation that implements the Tokenizer interface
-    func get(text: String): ArrayList<String> {
+    public func get(text: String): ArrayList<String> {
         let result = ArrayList<String>()
         let runes = text.trimLeft(" ").trimRight(" ").toRuneArray()
         var current: UInt32
@@ -76,7 +71,7 @@ class TrieTreeMatch {
     }
 
     // getFrequency() returns token frequency that implements the Tokenizer interface
-    func getFrequency(text: String): HashMap<String, Int64> {
+    public func getFrequency(text: String): HashMap<String, Int64> {
         return getFrequency(get(text))
     }
 }

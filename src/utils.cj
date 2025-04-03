@@ -11,9 +11,11 @@ class CjpmLock <: Serializable<CjpmLock> {
         public var version: Int64,
         public var requires: HashMap<String, Require>
     ) {}
+
     public func serialize(): DataModel {
         return DataModelStruct().add(field("version", version)).add(field("requires", requires))
     }
+
     public static func deserialize(dm: DataModel): CjpmLock {
         let dms = match (dm) {
             case d: DataModelStruct => d
@@ -31,9 +33,11 @@ class Require <: Serializable<Require> {
         public var commitId: String,
         public var git: String
     ) {}
+
     public func serialize(): DataModel {
         return DataModelStruct().add(field<String>("commitId", commitId)).add(field<String>("git", git))
     }
+
     public static func deserialize(dm: DataModel): Require {
         let dms = match (dm) {
             case d: DataModelStruct => d

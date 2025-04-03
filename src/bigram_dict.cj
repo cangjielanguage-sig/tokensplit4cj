@@ -6,18 +6,11 @@ import std.fs.*
 import std.io.*
 
 // BigramDict records dictPath and bigram records
-class BigramDict {
+public class BigramDict {
     let dictPath: String
     var isLoaded: Bool
     var maxF: Int64
     let records: HashMap<String, Int64>
-
-    public init() {
-        dictPath = ""
-        isLoaded = false
-        maxF = 0
-        records = HashMap<String, Int64>()
-    }
 
     public init(newDictPath: String) {
         dictPath = newDictPath

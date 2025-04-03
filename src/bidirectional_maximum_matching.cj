@@ -2,7 +2,7 @@ package tokensplit
 
 import std.collection.*
 
-class BiDirectionalMaxMatch {
+public class BiDirectionalMaxMatch {
     let dict: Dict
     let dictPath: String
     let bigramDictPath: String
@@ -11,17 +11,6 @@ class BiDirectionalMaxMatch {
     var RMMScore: Float64
     let MM: MaxMatch
     let RMM: ReverseMaxMatch
-
-    public init() {
-        dict = Dict()
-        dictPath = ""
-        bigramDictPath = ""
-        bigramDic = BigramDict()
-        MMScore = 0.0
-        RMMScore = 0.0
-        MM = MaxMatch()
-        RMM = ReverseMaxMatch()
-    }
 
     public init(newDictPath: String, newBigramDictPath: String) {
         dict = Dict(newDictPath)
@@ -34,20 +23,28 @@ class BiDirectionalMaxMatch {
         RMM = ReverseMaxMatch(newDictPath)
     }
 
-    func setMMScore(MMScore: Float64) {
-        this.MMScore = MMScore
+    public func getMM(): MaxMatch {
+        return MM
     }
 
-    func setRMMScore(RMMScore: Float64) {
-        this.RMMScore = RMMScore
+    public func getRMM(): ReverseMaxMatch {
+        return RMM
     }
 
-    func loadDict() {
+    func setMMScore(newMMScore: Float64) {
+        MMScore = newMMScore
+    }
+
+    func setRMMScore(newRMMScore: Float64) {
+        RMMScore = newRMMScore
+    }
+
+    public func loadDict() {
         dict.load()
         bigramDic.load()
     }
 
-    func get(text: String): ArrayList<String> {
+    public func get(text: String): ArrayList<String> {
         var tmp = text.trimLeft(" ")
         tmp = tmp.trimRight(" ")
         MM.setDict(dict)
@@ -81,7 +78,7 @@ class BiDirectionalMaxMatch {
         }
     }
 
-    func getFrequency(text: String): HashMap<String, Int64> {
+    public func getFrequency(text: String): HashMap<String, Int64> {
         return getFrequency(get(text))
     }
 }

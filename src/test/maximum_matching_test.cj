@@ -22,8 +22,8 @@ func testMaxMatch_Get_enabledStopToken() {
     maxMatch.loadDict()
     let expectedResult = "tokensplit4cj/一款/字典/Bigram/模型/cangjie/语言/编写/分词器/支持/7/种/分词/算法/支持/stopToken/过滤/自定义/word/过滤/功能"
     maxMatch.setEnabledFilterStopToken(true)
-    maxMatch.setstopTokens(StopTokens())
-    maxMatch.stopTokens.load(stopTokensDictPath)
+    maxMatch.setStopTokens(StopTokens())
+    maxMatch.getStopTokens().load(stopTokensDictPath)
     let result = maxMatch.get(mixtureText)
     let reality = String.join(Array<String>(result), delimiter: "/")
     @Expect((reality == expectedResult), true)

@@ -5,7 +5,7 @@ import std.fs.*
 import std.io.*
 
 // StopTokens records paths and records
-class StopTokens {
+public class StopTokens {
     let path: String
     let records: HashMap<String, Bool>
     var isLoaded: Bool
@@ -21,7 +21,7 @@ class StopTokens {
     }
 
     // load() that loads StopToken dict
-    func load(filePath: String) {
+    public func load(filePath: String) {
         if (isLoaded) {
             throw Exception("The StopTokens has already been loaded!")
         } else if (!File.exists(filePath)) {
@@ -46,7 +46,7 @@ class StopTokens {
     }
 
     // isStopToken() returns if token is a token
-    func isStopToken(token: String): Bool {
+    public func isStopToken(token: String): Bool {
         if (records.contains(token) && records[token]) {
             return true
         } else {

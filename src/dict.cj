@@ -22,7 +22,7 @@ class DictRecord {
 }
 
 // Dict records Records and DictPath etc.
-class Dict {
+public class Dict {
     let records: HashMap<String, DictRecord>
     let minTokenLen: Int64
     let dictPath: String

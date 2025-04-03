@@ -4,14 +4,9 @@ import std.collection.*
 import std.math.*
 
 // MinMatch records dict and dictPath
-class MinMatch {
+public class MinMatch {
     var dict: Dict
     let dictPath: String
-
-    public init() {
-        dict = Dict()
-        dictPath = ""
-    }
 
     public init(newDictPath: String) {
         dict = Dict()
@@ -23,13 +18,13 @@ class MinMatch {
     }
 
     // loadDict() loads dict that implements the Tokenizer interface
-    func loadDict() {
+    public func loadDict() {
         setDict(Dict(dictPath))
         dict.load()
     }
 
     // get() returns segmentation that implements the Tokenizer interface
-    func get(text: String): ArrayList<String> {
+    public func get(text: String): ArrayList<String> {
         checkDictIsLoaded(dict)
         let result = ArrayList<String>()
         var startLen = 2
@@ -78,7 +73,7 @@ class MinMatch {
     }
 
     // getFrequency() returns token frequency that implements the Tokenizer interface
-    func getFrequency(text: String): HashMap<String, Int64> {
+    public func getFrequency(text: String): HashMap<String, Int64> {
         return getFrequency(get(text))
     }
 }

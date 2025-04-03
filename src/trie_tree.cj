@@ -6,7 +6,7 @@ import std.fs.*
 import std.io.*
 
 // TrieNode represents a node in the TrieTree, recording meta info
-class TrieNode {
+public class TrieNode {
     let value: UInt32
     let children: HashMap<UInt32, TrieNode>
     var frequency: Int32
@@ -48,7 +48,7 @@ class TrieNode {
 }
 
 // TrieTree represents a Trie data structure for storing and retrieving words from a dictionary
-class TrieTree {
+public class TrieTree {
     let dictPath: String
     var isLoaded: Bool
     let root: HashMap<UInt32, TrieNode>

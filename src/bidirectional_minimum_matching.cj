@@ -2,7 +2,7 @@ package tokensplit
 
 import std.collection.*
 
-class BiDirectionalMinMatch {
+public class BiDirectionalMinMatch {
     let dict: Dict
     let dictPath: String
     let bigramDictPath: String
@@ -11,17 +11,6 @@ class BiDirectionalMinMatch {
     var RMMScore: Float64
     let MM: MinMatch
     let RMM: ReverseMinMatch
-
-    public init() {
-        dict = Dict()
-        dictPath = ""
-        bigramDictPath = ""
-        bigramDic = BigramDict()
-        MMScore = 0.0
-        RMMScore = 0.0
-        MM = MinMatch()
-        RMM = ReverseMinMatch()
-    }
 
     public init(newDictPath: String, newBigramDictPath: String) {
         dict = Dict(newDictPath)
@@ -42,12 +31,12 @@ class BiDirectionalMinMatch {
         this.RMMScore = RMMScore
     }
 
-    func loadDict() {
+    public func loadDict() {
         dict.load()
         bigramDic.load()
     }
 
-    func get(text: String): ArrayList<String> {
+    public func get(text: String): ArrayList<String> {
         var tmp = text.trimLeft(" ")
         tmp = tmp.trimRight(" ")
         MM.setDict(dict)
@@ -81,7 +70,7 @@ class BiDirectionalMinMatch {
         }
     }
 
-    func getFrequency(text: String): HashMap<String, Int64> {
+    public func getFrequency(text: String): HashMap<String, Int64> {
         return getFrequency(get(text))
     }
 }
