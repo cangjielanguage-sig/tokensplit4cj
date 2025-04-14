@@ -232,6 +232,7 @@ public func get(text: String): ArrayList<String>
 public func load(filePath: String): Unit
 ```
 
+
 ### 2.7 其他接口
 ```cangjie
 /*

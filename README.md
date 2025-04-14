@@ -283,7 +283,7 @@ tokensplit4cj/是/一款/基于/字典/和/Bigram/模型/纯/cangjie/语言/编�
 
 #### 双向最大匹配功能（使用停用词）
 
-```cangjie
+```cangjie 
 import tokensplit.*
 
 main() {
