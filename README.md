@@ -90,7 +90,7 @@ tokensplit4cj 基于字典、Bigram 语言模型以及 Hash Trie 树实现中文
 
 ```shell
 [dependencies]
-  tokensplit = { git = "https://gitcode.com/ztyzZZ/tokensplit4cj.git" }
+  tokensplit = { git = "https://gitcode.com/m0_74185544/tokensplit4cj.git" }
 ```
 
 ### 编译构建
@@ -265,7 +265,7 @@ import tokensplit.*
 main() {
     let dictZhPath = getDictPath("dict.txt", module: "tokensplit")
     let bigramDictPath = getDictPath("bigram.txt", module: "tokensplit")
-    let text = "tokensplit4cj是一款基于字典和Bigram模型纯cangjie语言编写的分词器，支持6种分词算法。支持stopToken过滤和自定义word过滤功能。"
+    let text = "tokensplit4cj是一款基于字典和Bigram模型纯cangjie语言编写的分词器，支持7种分词算法。支持stopToken过滤和自定义word过滤功能。"
 
     let biDirectionalMaxMatch = BiDirectionalMaxMatch(dictZhPath, bigramDictPath)
     biDirectionalMaxMatch.loadDict()
@@ -278,7 +278,7 @@ main() {
 执行结果如下：
 
 ```shell
-tokensplit4cj/是/一款/基于/字典/和/Bigram/模型/纯/cangjie/语言/编写/的/分词器/，/支持/6/种/分词/算法/。/支持/stopToken/过滤/和/自定义/word/过滤/功能/。
+tokensplit4cj/是/一款/基于/字典/和/Bigram/模型/纯/cangjie/语言/编写/的/分词器/，/支持/7/种/分词/算法/。/支持/stopToken/过滤/和/自定义/word/过滤/功能/。
 ```
 
 #### 双向最大匹配功能（使用停用词）
@@ -290,7 +290,7 @@ main() {
     let dictZhPath = getDictPath("dict.txt", module: "tokensplit")
     let bigramDictPath = getDictPath("bigram.txt", module: "tokensplit")
     let stopTokensDictPath = getDictPath("stop_tokens.txt", module: "tokensplit")
-    let text = "tokensplit4cj是一款基于字典和Bigram模型纯cangjie语言编写的分词器，支持6种分词算法。支持stopToken过滤和自定义word过滤功能。"
+    let text = "tokensplit4cj是一款基于字典和Bigram模型纯cangjie语言编写的分词器，支持7种分词算法。支持stopToken过滤和自定义word过滤功能。"
 
     let biDirectionalMaxMatch = BiDirectionalMaxMatch(dictZhPath, bigramDictPath)
     biDirectionalMaxMatch.loadDict()
@@ -309,7 +309,7 @@ main() {
 执行结果如下：
 
 ```shell
-tokensplit4cj/一款/字典/Bigram/模型/cangjie/语言/编写/分词器/支持/6/种/分词/算法/支持/stopToken/过滤/自定义/word/过滤/功能
+tokensplit4cj/一款/字典/Bigram/模型/cangjie/语言/编写/分词器/支持/7/种/分词/算法/支持/stopToken/过滤/自定义/word/过滤/功能
 ```
 
 #### 双向最小匹配功能（不使用停用词）
@@ -374,7 +374,7 @@ Cangjie Version: 0.53.18
 
 欢迎给我们提交PR，欢迎参与任何形式的贡献。
 
-本项目committer：[@ztyzZZ](https://gitcode.com/ztyzZZ)
+本项目committer：[@m0_74185544](https://gitcode.com/m0_74185544)
 
 This project is supervised by [@zhangyin_gitcode](https://gitcode.com/zhangyin_gitcode) (HUAWEI Developer Advocate).
 
