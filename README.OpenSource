@@ -1,0 +1,20 @@
+[
+    {
+        "Name": "gotokenizer",
+        "License": "MIT License",
+        "License File": "LICENSE",
+        "Version Number": "1.1.0",
+        "Owner" : "xujiajun",
+        "Upstream URL": "https://github.com/xujiajun/gotokenizer?tab=readme-ov-file",
+        "Description": "A tokenizer based on the dictionary and Bigram language models for Go. (Now only support chinese segmentation)"
+    },
+    {
+        "Name": "golang-segment",
+        "License": "MIT License",
+        "License File": "LICENSE",
+        "Version Number": "1.0.0",
+        "Owner" : "Freshman585",
+        "Upstream URL": "https://github.com/cplusgo/golang-segment",
+        "Description": "A simple tokenizer based on Hash Trie Tree for Go."
+    }
+]
