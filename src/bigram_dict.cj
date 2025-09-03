@@ -31,10 +31,10 @@ public class BigramDict {
     func load() {
         if (isLoaded) {
             throw Exception("The BigramDict has already been loaded!")
-        } else if (!File.exists(dictPath)) {
+        } else if (!exists(dictPath)) {
             throw Exception("The BigramDict doesn't exist!")
         }
-        try (file = File.openRead(dictPath), sr = StringReader(file)) {
+        try (file = File(dictPath, OpenMode.Read), sr = StringReader(file)) {
             while (true) {
                 let a = sr.readln()
                 if (a.isNone()) {

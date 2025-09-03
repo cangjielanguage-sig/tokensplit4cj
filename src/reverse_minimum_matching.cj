@@ -27,8 +27,8 @@ public class ReverseMinMatch {
         checkDictIsLoaded(dict)
         let result = ArrayList<String>()
         var startLen = 2
-        var tmp = text.trimLeft(" ")
-        tmp = tmp.trimRight(" ")
+        var tmp = text.trimStart(" ")
+        tmp = tmp.trimEnd(" ")
         while (startLen <= tmp.toRuneArray().size) {
             var word: String = ""
             for (w in tmp.toRuneArray().slice(tmp.toRuneArray().size - startLen, startLen)) {
@@ -64,7 +64,7 @@ public class ReverseMinMatch {
                     isFind = true
                 }
             }
-            result.append(word)
+            result.add(word)
             var s = ""
             for (t in tmp.toRuneArray().slice(0, tmp.toRuneArray().size - word.toRuneArray().size)) {
                 s = s + t.toString()

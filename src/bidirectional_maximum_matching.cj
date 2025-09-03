@@ -45,8 +45,8 @@ public class BiDirectionalMaxMatch {
     }
 
     public func get(text: String): ArrayList<String> {
-        var tmp = text.trimLeft(" ")
-        tmp = tmp.trimRight(" ")
+        var tmp = text.trimStart(" ")
+        tmp = tmp.trimEnd(" ")
         MM.setDict(dict)
         let fmmResult = MM.get(text)
         RMM.setDict(dict)

@@ -1,7 +1,6 @@
 package tokensplit.test
 
 import std.collection.*
-import std.fs.*
 import std.unittest.*
 import std.unittest.testmacro.*
 import tokensplit.*
@@ -12,7 +11,7 @@ func testHashTireTree_With_zhText() {
     trieTreeMatch.loadDict()
     let expectedResult = "中华人民共和国/万岁/万岁/万万岁"
     let result = trieTreeMatch.get(zhText)
-    let reality = String.join(Array<String>(result), delimiter: "/")
+    let reality = String.join(result.toArray(), delimiter: "/")
     @Expect((reality == expectedResult), true)
 }
 

@@ -1,9 +1,9 @@
 package tokensplit
 
 import cangjie_toml.cangjie_toml.*
-import serialization.serialization.*
+import stdx.serialization.serialization.*
 import std.collection.*
-import std.os.*
+import std.env.*
 import std.fs.*
 
 class CjpmLock <: Serializable<CjpmLock> {
@@ -53,9 +53,7 @@ class Require <: Serializable<Require> {
 func getCjpmPath(module: String): Path {
     let cjpmLock = DataModel.fromTomlFile("cjpm.lock") |> CjpmLock.deserialize
     let commitId = cjpmLock.requires[module].commitId
-    return homeDir()
-        .info
-        .path
+    return getHomeDirectory()
         .join(".cjpm")
         .join("git")
         .join(module)

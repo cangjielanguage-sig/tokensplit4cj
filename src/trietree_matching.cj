@@ -1,9 +1,6 @@
 package tokensplit
 
 import std.collection.*
-import std.convert.*
-import std.fs.*
-import std.io.*
 
 // TrieTree represents a Trie data structure for storing and retrieving words from a dictionary
 public class TrieTreeMatch {
@@ -28,7 +25,7 @@ public class TrieTreeMatch {
     // get() returns segmentation that implements the Tokenizer interface
     public func get(text: String): ArrayList<String> {
         let result = ArrayList<String>()
-        let runes = text.trimLeft(" ").trimRight(" ").toRuneArray()
+        let runes = text.trimStart(" ").trimEnd(" ").toRuneArray()
         var current: UInt32
         var root = Option<TrieNode>.None
         var word = ""
@@ -40,7 +37,7 @@ public class TrieTreeMatch {
                 mark = i
                 word += Rune(current).toString()
                 if (i == runes.size - 1) {
-                    result.append(word)
+                    result.add(word)
                 }
                 root = trieTree.root[current]
             } else {
@@ -48,17 +45,17 @@ public class TrieTreeMatch {
                 if (!node.isNone()) {
                     word += Rune(current).toString()
                     if (i == runes.size - 1) {
-                        result.append(word)
+                        result.add(word)
                     }
                 } else {
                     if ((root ?? TrieNode()).frequency > 0) {
-                        result.append(word)
+                        result.add(word)
                         i--
                         word = ""
                     } else {
                         word = runes[mark].toString()
                         if (i == runes.size - 1) {
-                            result.append(word)
+                            result.add(word)
                         }
                         i = mark
                     }

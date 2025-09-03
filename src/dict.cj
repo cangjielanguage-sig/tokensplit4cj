@@ -1,7 +1,6 @@
 package tokensplit
 
 import std.collection.*
-import std.convert.*
 import std.fs.*
 import std.io.*
 
@@ -57,10 +56,10 @@ public class Dict {
     func load() {
         if (isLoaded) {
             throw Exception("The Dict has already been loaded!")
-        } else if (!File.exists(dictPath)) {
+        } else if (!exists(dictPath)) {
             throw Exception("The Dict doesn't exist!")
         }
-        try (file = File.openRead(dictPath), sr = StringReader(file)) {
+        try (file = File(dictPath, OpenMode.Read), sr = StringReader(file)) {
             while (true) {
                 let a = sr.readln()
                 if (a.isNone()) {

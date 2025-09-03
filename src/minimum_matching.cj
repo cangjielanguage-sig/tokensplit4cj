@@ -1,7 +1,6 @@
 package tokensplit
 
 import std.collection.*
-import std.math.*
 
 // MinMatch records dict and dictPath
 public class MinMatch {
@@ -28,8 +27,8 @@ public class MinMatch {
         checkDictIsLoaded(dict)
         let result = ArrayList<String>()
         var startLen = 2
-        var tmp = text.trimLeft(" ")
-        tmp = tmp.trimRight(" ")
+        var tmp = text.trimStart(" ")
+        tmp = tmp.trimEnd(" ")
         while (tmp.toRuneArray().size > 0) {
             var word: String = ""
             for (w in tmp.toRuneArray().slice(0, min(startLen, tmp.toRuneArray().size))) {
@@ -62,7 +61,7 @@ public class MinMatch {
                     isFind = true
                 }
             }
-            result.append(word)
+            result.add(word)
             var s = ""
             for (t in tmp.toRuneArray().slice(word.toRuneArray().size, tmp.toRuneArray().size - word.toRuneArray().size)) {
                 s = s + t.toString()

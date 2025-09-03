@@ -1,7 +1,6 @@
 package tokensplit.test
 
 import std.collection.*
-import std.fs.*
 import std.unittest.*
 import std.unittest.testmacro.*
 import tokensplit.*
@@ -12,7 +11,7 @@ func testReverseMaxMatch_Get_With_mixtureText() {
     reverseMaxMatch.loadDict()
     let expectedResult = "t/okensplit4cj/是/一款/基于/字典/和/Bigram/模型/纯/cangjie/语言/编写/的/分词器/，/支持/7/种/分词/算法/。/支持/stopToken/过滤/和/自定义/word/过滤/功能/。"
     let result = reverseMaxMatch.get(mixtureText)
-    let reality = String.join(Array<String>(result), delimiter: "/")
+    let reality = String.join(result.toArray(), delimiter: "/")
     @Expect((reality == expectedResult), true)
 }
 
@@ -25,7 +24,7 @@ func testReverseMaxMatch_Get_enabledStopToken() {
     reverseMaxMatch.setstopTokens(StopTokens())
     reverseMaxMatch.getstopTokens().load(stopTokensDictPath)
     let result = reverseMaxMatch.get(mixtureText)
-    let reality = String.join(Array<String>(result), delimiter: "/")
+    let reality = String.join(result.toArray(), delimiter: "/")
     @Expect((reality == expectedResult), true)
 }
 
@@ -35,7 +34,7 @@ func testReverseMaxMatch_Get() {
     reverseMaxMatch.loadDict()
     let expectedResult = "中华人民共和国/万岁/万岁/万万岁"
     let result = reverseMaxMatch.get(zhText)
-    let reality = String.join(Array<String>(result), delimiter: "/")
+    let reality = String.join(result.toArray(), delimiter: "/")
     @Expect((reality == expectedResult), true)
 }
 

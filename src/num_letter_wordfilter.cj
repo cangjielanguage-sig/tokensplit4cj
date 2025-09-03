@@ -1,7 +1,6 @@
 package tokensplit
 
 import std.collection.*
-import std.unicode.*
 
 // NumAndLetterWordFilter that implements the WordFilter interface
 class NumAndLetterWordFilter <: WordFilter {

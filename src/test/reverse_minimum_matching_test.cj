@@ -1,7 +1,6 @@
 package tokensplit.test
 
 import std.collection.*
-import std.fs.*
 import std.unittest.*
 import std.unittest.testmacro.*
 import tokensplit.*
@@ -12,7 +11,7 @@ func testReverseMinMatch_Get() {
     reverseMinMatch.loadDict()
     let expectedResult = "中华/人民/共和国/万岁/万岁/万/万岁"
     let result = reverseMinMatch.get(zhText)
-    let reality = String.join(Array<String>(result), delimiter: "/")
+    let reality = String.join(result.toArray(), delimiter: "/")
     @Expect((reality == expectedResult), true)
 }
 

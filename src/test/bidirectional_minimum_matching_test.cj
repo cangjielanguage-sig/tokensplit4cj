@@ -1,7 +1,6 @@
 package tokensplit.test
 
 import std.collection.*
-import std.fs.*
 import std.unittest.*
 import std.unittest.testmacro.*
 import tokensplit.*
@@ -11,7 +10,7 @@ func testBiDirectionalMinMatch_Get() {
     let biDirectionalMinMatch = BiDirectionalMinMatch(dictZhPath, bigramDictPath)
     biDirectionalMinMatch.loadDict()
     let result = biDirectionalMinMatch.get(textForBiDirectionalMatch)
-    let reality = String.join(Array<String>(result), delimiter: "/")
+    let reality = String.join(result.toArray(), delimiter: "/")
     @Expect((reality == "这几/块/地/面积/还/真/不小"), true)
 }
 

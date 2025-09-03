@@ -24,11 +24,11 @@ public class StopTokens {
     public func load(filePath: String) {
         if (isLoaded) {
             throw Exception("The StopTokens has already been loaded!")
-        } else if (!File.exists(filePath)) {
+        } else if (!exists(filePath)) {
             throw Exception("The StopTokens doesn't exist!")
         }
 
-        try (file = File.openRead(filePath), sr = StringReader(file)) {
+        try (file = File(filePath, OpenMode.Read), sr = StringReader(file)) {
             while (true) {
                 let a = sr.readln()
                 if (a.isNone()) {

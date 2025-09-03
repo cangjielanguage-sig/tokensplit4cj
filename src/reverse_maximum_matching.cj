@@ -45,8 +45,8 @@ public class ReverseMaxMatch {
         checkDictIsLoaded(dict)
         let result = ArrayList<String>()
         var startLen = dict.maxLen
-        var tmp = text.trimLeft(" ")
-        tmp = tmp.trimRight(" ")
+        var tmp = text.trimStart(" ")
+        tmp = tmp.trimEnd(" ")
         while (tmp.toRuneArray().size > 0) {
             if (tmp.toRuneArray().size < startLen) {
                 startLen = tmp.toRuneArray().size
@@ -79,10 +79,10 @@ public class ReverseMaxMatch {
             }
 
             if (enabledFilterStopToken && !stopTokens.isStopToken(word)) {
-                result.append(word)
+                result.add(word)
             }
             if (!enabledFilterStopToken) {
-                result.append(word)
+                result.add(word)
             }
             var s = ""
             for (t in tmp.toRuneArray().slice(0, tmp.toRuneArray().size - word.toRuneArray().size)) {

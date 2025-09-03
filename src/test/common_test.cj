@@ -1,9 +1,6 @@
 package tokensplit.test
 
 import std.fs.*
-import std.os.*
-import std.unittest.*
-import std.unittest.testmacro.*
 import tokensplit.*
 
 let zhText = "中华人民共和国万岁万岁万万岁"

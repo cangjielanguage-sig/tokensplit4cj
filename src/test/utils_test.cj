@@ -1,7 +1,6 @@
 package tokensplit.test
 
 import std.collection.*
-import std.fs.*
 import std.unittest.*
 import std.unittest.testmacro.*
 import tokensplit.*
@@ -13,7 +12,7 @@ let testText2 = ArrayList<String>(["apple", "banana", "apple", "cherry", "banana
 func testReverse() {
     let expectedText = "tokensplit4cj is a tokenizer for cj"
     let testTextArrayList = reverse(testText1)
-    let testTextArray = Array<String>(testTextArrayList.size, item: "")
+    let testTextArray = Array<String>(testTextArrayList.size, repeat: "")
     var i = 0
     for (v in testTextArrayList) {
         testTextArray[i] = v
