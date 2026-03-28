@@ -2,13 +2,6 @@
 <h1>tokensplit4cj</h1>
 </div>
 
-<p align="center">
-<img alt="" src="https://img.shields.io/badge/release-v1.0.0-brightgreen" style="display: inline-block;" />
-<img alt="" src="https://img.shields.io/badge/cjc-v1.0.1-brightgreen" style="display: inline-block;" />
-<img alt="" src="https://img.shields.io/badge/cjcov-93.9%25-brightgreen" style="display: inline-block;" />
-<img alt="" src="https://img.shields.io/badge/state-孵化-brightgreen" style="display: inline-block;" />
-</p>
-
 ## 介绍
 <p>
 tokensplit4cj 基于字典、Bigram 语言模型以及 Hash Trie 树实现中文分词，支持多种分词算法，提供高效、准确的中文文本分词功能。
